@@ -1,36 +1,74 @@
+const piedra = document.querySelector(".piedra");
+const papel = document.querySelector(".papel");
+const tijera = document.querySelector(".tijera");
+const caja = document.querySelector(".resultado");
+
+piedra.addEventListener("click",()=> {
+    let computadora = getComputerChoice();
+    let humano = "piedra";
+    playRound(humano,computadora);
+});
+
+papel.addEventListener("click",()=> {
+    let computadora = getComputerChoice();
+    let humano = "papel";
+    playRound(humano,computadora);
+});
+
+tijera.addEventListener("click",()=> {
+    let computadora = getComputerChoice();
+    let humano = "tijeras";
+    playRound(humano,computadora);
+});
 
 let humanScore = 0;
 let computerScore =0;
+const marcador = document.querySelector(".marcador");
+const ph = marcador.querySelector(".marca-humano");
+const pc = marcador.querySelector(".marca-compu");
 
-for(i = 0 ; i < 5; i++){
-    playGame();
-}
+ph.textContent = humanScore;
+pc.textContent = computerScore;
+
 
 console.log(humanScore + "AND" + computerScore);
-
-function playGame(){
-    let humano = getHumanChoice().toLowerCase();
-    let computadora = getComputerChoice();
-
-    playRound(humano,computadora);
-}
 
 function playRound(humanChoice,computerChoice){
 
 
     if(humanChoice === computerChoice){
-        console.log("Empate");
+        caja.textContent = "empate"
 
     } else if (
         humanChoice === "piedra" && computerChoice === "tijeras" ||
         humanChoice === "papel" && computerChoice === "piedra" ||
         humanChoice === "tijeras" && computerChoice === "papel"
     ) {
-        console.log("Ganaste");
+        caja.textContent = "ganaste"
         humanScore++;
+
+        ph.textContent = humanScore;
+
     }else {
-        console.log("Perdiste");
+        caja.textContent = "perdiste"
         computerScore++;
+
+        pc.textContent = computerScore;
+    }
+
+    if(humanScore == 5){
+        caja.textContent ="gano humano";
+        humanScore = 0;
+        computerScore = 0;
+        ph.textContent
+        pc.textContent
+
+    }else if(computerScore == 5){
+        caja.textContent ="gano compu";
+        humanScore = 0;
+        computerScore = 0;
+        ph.textContent
+        pc.textContent
     }
 }
 
@@ -48,12 +86,3 @@ function getComputerChoice(){
         return "papel";
     }
 }
-
-/**metodo para elegir opciones humanas */
-
-function getHumanChoice(){
-    console.log("eliga su opcion: piedra papel o tijeras");
-    let a = prompt();
-    return a;
-}
-
